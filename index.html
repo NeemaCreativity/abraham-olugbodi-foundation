@@ -238,7 +238,9 @@
           <div class="card reveal row loc"><i data-lucide="map-pin"></i><div><p class="t">Ilorin Branch – Nigeria</p><p class="a">2, Apata Ajele, Budo Akanni, Eyenkorin, Ilorin, Kwara State, Nigeria.</p></div></div>
           <div class="card reveal row loc"><i data-lucide="map-pin"></i><div><p class="t">International Branches - Portugal</p><p class="a">Estrada Vale de Eguas, 78, BL A 1 ESQ, 8135-033, Almancil, Portugal.</p><p class="a" style="margin-top:.25rem">Country Director: Tope Akinloye<br>Contact: <a href="tel:+351920514666">+351 920 514 666</a></p></div></div>
         </div>
-        <form id="contact-form" class="card reveal" novalidate>
+        <form id="contact-form" class="card reveal" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="two">
             <div><label for="name">Name *</label><input id="name" name="name" autocomplete="name"><p class="err" id="name-err" hidden></p></div>
             <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email"><p class="err" id="email-err" hidden></p></div>
@@ -247,6 +249,7 @@
           <div><label for="message">Message *</label><textarea id="message" name="message" rows="5"></textarea><p class="err" id="message-err" hidden></p></div>
           <div><button type="submit" class="btn btn-green">Send message <i data-lucide="arrow-right"></i></button></div>
           <p class="ok" id="sent" role="status" hidden>Thank you — your message has been received. We will be in touch.</p>
+          <p class="err" id="send-err" role="alert" hidden>Sorry, your message could not be sent. Please try again, or email aofoundationhq@gmail.com.</p>
         </form>
       </div>
     </div>

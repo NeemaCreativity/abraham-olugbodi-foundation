@@ -24,15 +24,27 @@
   if(form){
     var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     var setErr=function(id,msg){var p=document.getElementById(id+"-err"),i=document.getElementById(id);p.textContent=msg||"";p.hidden=!msg;i.setAttribute("aria-invalid",!!msg);};
+    var sendErr=document.getElementById("send-err"),btn=form.querySelector('button[type="submit"]');
     form.addEventListener("submit",function(e){
       e.preventDefault();
-      var v={name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim()};
+      var f=form.elements;
+      var v={name:f["name"].value.trim(),email:f["email"].value.trim(),message:f["message"].value.trim()};
       setErr("name",v.name?"":"Please enter your name");
       setErr("email",EMAIL.test(v.email)?"":"Please enter a valid email");
       setErr("message",v.message?"":"Please enter a message");
-      if(!v.name||!EMAIL.test(v.email)||!v.message){sent.hidden=true;return;}
-      // Demo only: connect this to a form service or backend to deliver messages.
-      sent.hidden=false;form.reset();
+      sent.hidden=true;sendErr.hidden=true;
+      if(!v.name||!EMAIL.test(v.email)||!v.message){return;}
+      btn.disabled=true;
+      fetch(form.getAttribute("action")||"/",{
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:new URLSearchParams(new FormData(form)).toString()
+      }).then(function(r){
+        if(!r.ok)throw new Error("send failed");
+        sent.hidden=false;form.reset();
+      }).catch(function(){
+        sendErr.hidden=false;
+      }).then(function(){btn.disabled=false;});
     });
   }
 })();
