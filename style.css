@@ -190,7 +190,7 @@ footer .top{display:grid;gap:2.5rem}
 @media(min-width:768px){footer .top{grid-template-columns:1fr 2fr}}
 footer .logo{display:inline-flex;background:var(--background);padding:.25rem}
 footer p.d{margin-top:1rem;font-size:.875rem;line-height:1.7;color:color-mix(in oklab,var(--primary-fg) 85%,transparent)}
-footer .contacts{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem .5rem;font-size:.875rem;color:color-mix(in oklab,var(--primary-fg) 85%,transparent)}
+footer .contacts{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;color:color-mix(in oklab,var(--primary-fg) 85%,transparent)}
 footer .contacts a:hover,footer .soc a:hover,footer .links a:hover{color:var(--sun)}
 footer .reg{margin-top:.5rem;font-size:.875rem;color:color-mix(in oklab,var(--primary-fg) 70%,transparent)}
 footer .soc{margin-top:1.25rem}
