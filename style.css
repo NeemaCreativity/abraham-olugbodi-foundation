@@ -243,3 +243,17 @@ progress{margin-top:.75rem;height:.75rem;width:100%;accent-color:var(--primary)}
 .empty{border-block:1px solid var(--border);padding-block:3rem}
 .empty svg.lucide{margin-bottom:1rem;width:2.25rem;height:2.25rem;color:var(--accent)}
 @media(min-width:768px){.pmain{padding-block:4rem}.pmain h1{font-size:2.25rem}}
+
+/* photo gallery on a project card */
+.gallery{position:relative;background:var(--secondary)}
+.g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g-track::-webkit-scrollbar{display:none}
+.g-track:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.g-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;aspect-ratio:4/3}
+.g-slide img{width:100%;height:100%;object-fit:cover}
+.g-btn{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border:0;border-radius:999px;background:color-mix(in oklab,var(--background) 88%,transparent);color:var(--primary-dark);box-shadow:var(--shadow-soft);cursor:pointer;padding:0}
+.g-btn:hover{background:var(--background)}
+.g-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.g-prev{left:.5rem}.g-next{right:.5rem}
+.g-count{position:absolute;right:.5rem;bottom:.5rem;margin:0;border-radius:999px;background:color-mix(in oklab,var(--foreground) 70%,transparent);padding:.125rem .625rem;font-size:.75rem;font-weight:600;color:var(--primary-fg);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.g-track{scroll-behavior:smooth}}
