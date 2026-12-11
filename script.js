@@ -48,3 +48,21 @@
     });
   }
 })();
+
+(function(){
+  document.querySelectorAll(".gallery").forEach(function(g){
+    var track=g.querySelector(".g-track"),cur=g.querySelector(".g-cur"),slides=track.children.length;
+    function index(){return Math.min(slides-1,Math.max(0,Math.round(track.scrollLeft/track.clientWidth)));}
+    function go(d){
+      var i=Math.min(slides-1,Math.max(0,index()+d));
+      track.scrollTo({left:i*track.clientWidth,behavior:"smooth"});
+    }
+    g.querySelector(".g-prev").addEventListener("click",function(){go(-1);});
+    g.querySelector(".g-next").addEventListener("click",function(){go(1);});
+    track.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){e.preventDefault();go(-1);}
+      if(e.key==="ArrowRight"){e.preventDefault();go(1);}
+    });
+    track.addEventListener("scroll",function(){cur.textContent=index()+1;},{passive:true});
+  });
+})();
