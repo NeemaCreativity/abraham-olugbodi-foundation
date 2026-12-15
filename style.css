@@ -75,7 +75,10 @@ nav.mobile a{display:block;border-bottom:1px solid var(--border);padding:.75rem 
 .art .c{right:1rem;top:1.5rem;width:4rem;height:4rem;border-radius:1rem;background:var(--sky);box-shadow:var(--shadow-soft)}
 .art .d{left:18%;top:18%;width:33%;height:33%;display:flex;align-items:center;justify-content:center;color:color-mix(in oklab,var(--accent-fg) 80%,transparent)}
 .art svg.lucide{width:4rem;height:4rem}
-@media(min-width:768px){.hero .grid{grid-template-columns:1.3fr 1fr;padding-block:7rem}.hero h1{font-size:3.75rem}.hero .sub{font-size:1.5rem}}
+.hero-photo{position:relative;margin:0 auto;width:100%;max-width:34rem;isolation:isolate}
+.hero-photo::before{content:"";position:absolute;inset:1rem -1rem -1rem 1rem;z-index:-1;border-radius:1.75rem;background-image:var(--gradient-sun);transform:rotate(2deg)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:1.5rem;box-shadow:var(--shadow-warm)}
+@media(min-width:768px){.hero .grid{grid-template-columns:1.1fr 1fr;padding-block:7rem}.hero h1{font-size:3.75rem}.hero .sub{font-size:1.5rem}}
 
 /* sections */
 section.s{padding-block:5rem;scroll-margin-top:5rem}
